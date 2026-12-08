@@ -55,7 +55,11 @@ class Q1RecoverableRetargeter(Q1MultiContactRetargeter):
         ids = np.full((2, 2), -1, dtype=int)
         for key, site in self.selected.items():
             anchors[key], actual[key], ids[key] = self.contacts.anchors[site], data.site_xpos[site], site
-        self.previous = q[self.frame_bounds.qids].copy()
+        # FrameBounds indexes the floating-base qpos and differentiates its root.
+        # Keep all 29 values after a rollback, just as the normal IK path does.
+        self.previous = q.copy()
+        self.frame_bounds.previous = q.copy()
+        self.frame_bounds.previous_root_velocity = np.zeros(6)
         return {"anchors": anchors, "actual": actual, "site_ids": ids, "relaxed": True,
                 "tolerance": self.contacts.tolerance, "iterations": 0, "pelvis_adjustment": q[:3]-desired["pelvis"],
                 "penetration": self.residuals()[0], "contact_error": self.residuals()[1],

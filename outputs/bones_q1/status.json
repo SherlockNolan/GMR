@@ -1,0 +1,21 @@
+{
+  "completed": 8,
+  "failed": 0,
+  "resumed": 8,
+  "new_frames": 0,
+  "quality_ok_fraction_sum": 7.166061688886878,
+  "status": "completed",
+  "started_at": "2026-11-11T16:21:33.797739+00:00",
+  "updated_at": "2026-11-11T16:21:35.236762+00:00",
+  "discovered_source_clips": 8,
+  "selected_clips": 8,
+  "expected_clips": null,
+  "processed": 8,
+  "pending": 0,
+  "elapsed_seconds": 1.4390198308974504,
+  "new_clips_per_hour": 0.0,
+  "new_frames_per_second": 0.0,
+  "eta_seconds": null,
+  "last_clip": null,
+  "configuration_sha256": "265ff2e560566ad93fd4975752dbc82307f0b3a87613a6c87b03918c42acf127"
+}

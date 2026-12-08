@@ -189,6 +189,55 @@ are kept in the adjacent SMP repository.
 > [!NOTE]
 > The code is tested on Ubuntu 22.04/20.04.
 
+### Local uv environment
+
+The local environment uses Python 3.10 and an editable GMR installation. Restore
+all installed dependencies, including SMPL-X, CUDA PyTorch and the Qt BVH editor:
+
+```bash
+cd /home/sherlock/code/GMR
+uv sync --locked
+uv run python scripts/bvh_to_robot.py --help
+# Alternatively use the environment directly:
+source .venv/bin/activate
+```
+
+The default `full` dependency group includes PyTorch 2.7.1 from the official CUDA
+12.8 wheel index, SMPL-X 0.1.28, Qt 6 and Matplotlib. Ordinary `uv sync` and
+`uv run` keep the complete environment installed. NumPy is fixed at 1.26.4 for
+the original research tooling. The base package intentionally does not constrain
+PyTorch, so other projects can install the editable GMR package with their own
+training stack; dependency groups do not propagate to those projects. The
+`body-models` and `gui` extras remain available for package consumers. Use
+`uv sync --no-default-groups` only when intentionally selecting the base runtime.
+The lock file fixes all resolved versions; no Conda activation is required.
+Regular packages use the Tsinghua PyPI mirror to avoid this host's slow PyPI
+route; CUDA PyTorch still comes from the official PyTorch index.
+
+For offscreen MuJoCo rendering use `MUJOCO_GL=egl uv run ...`.
+Interactive viewers and the Qt editor require a display session. The SMPL-X
+model files and AMASS motions require their providers' registration/license
+acceptance and are not distributed with the Python environment; see Data
+Preparation below. The neighboring `smp/datasets/lafan1/raw/` already contains
+BVH motions for retargeting without SMPL-X models. PICO live streaming also
+requires its hardware and native XRoboToolkit PC service; the optional legacy
+`vis_robot_urdf.py` uses NVIDIA Isaac Gym, which is a separate SDK.
+
+This Ubuntu host lacks `libxcb-cursor0`, which Qt's X11 plugin needs. A copy was
+extracted into `.venv/usr/lib/x86_64-linux-gnu/` without changing system packages.
+For Qt applications on an X11 desktop, launch with:
+
+```bash
+LD_LIBRARY_PATH="$PWD/.venv/usr/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH:-}" \
+  uv run python general_motion_retargeting/utils/xsens_vendor/bvh_edit/CurveEditor.py
+```
+
+If rebuilding the virtual environment, restore that native library with
+`apt download libxcb-cursor0` and `dpkg-deb -x <downloaded.deb> .venv/`, or install
+the system package using your normal package administration workflow.
+
+### Original Conda instructions
+
 First create your conda environment:
 
 ```bash

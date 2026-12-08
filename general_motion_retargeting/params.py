@@ -3,7 +3,9 @@ import pathlib
 HERE = pathlib.Path(__file__).parent
 IK_CONFIG_ROOT = HERE / "ik_configs"
 ASSET_ROOT = HERE / ".." / "assets"
-Q1_MODEL_PATH = HERE / ".." / ".." / "smp" / "artifacts" / "models" / "q1" / "q1_gmr.xml"
+Q1_MODEL_PATH = ASSET_ROOT / "q1" / "q1_gmr.xml"
+if not Q1_MODEL_PATH.is_file():
+    Q1_MODEL_PATH = HERE / ".." / ".." / "smp" / "artifacts" / "models" / "q1" / "q1_gmr.xml"
 
 ROBOT_XML_DICT = {
     "q1": Q1_MODEL_PATH,
